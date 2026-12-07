@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" width="1200" height="610" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>MD² execution gate: code passes seven fail-closed gates (provenance and taint, capabilities, static policy, injection scan, human review, sandbox, output gate) before any result is stored. Taint from untrusted context limits what code may do.</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <linearGradient id="hdr" x1="0" x2="1">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#0891b2"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="1199" height="609" rx="18" fill="#f8fafc" stroke="#e2e8f0"/>
+
+  <text x="40" y="56" font-size="30" font-weight="800" fill="url(#hdr)">MD²</text>
+  <text x="112" y="56" font-size="22" font-weight="600" fill="#0f172a">execution gate: no code runs without passing every gate</text>
+  <text x="40" y="84" font-size="14.5" fill="#475569">Fail-closed: any gate that cannot decide says no. Taint from untrusted context follows AI-written code all the way to its outputs.</text>
+
+  <!-- input -->
+  <rect x="40" y="128" width="168" height="160" rx="12" fill="#0f172a"/>
+  <text x="56" y="152" font-size="12" font-weight="700" fill="#94a3b8" letter-spacing="1">CODE BLOCK</text>
+  <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">
+    <text x="56" y="176" fill="#a5b4fc">```python md2:exec</text>
+    <text x="56" y="194" fill="#e2e8f0">import pandas as pd</text>
+    <text x="56" y="212" fill="#e2e8f0">df = pd.read_csv(…)</text>
+    <text x="56" y="230" fill="#a5b4fc">```</text>
+    <text x="56" y="256" fill="#fca5a5">by=ai:model</text>
+    <text x="56" y="274" fill="#fca5a5">taint=untrusted</text>
+  </g>
+  <line x1="210" y1="208" x2="226" y2="208" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- gates -->
+  <g font-size="11.5" fill="#334155">
+    <rect x="228" y="128" width="100" height="160" rx="10" fill="#ffffff" stroke="#a5b4fc" stroke-width="2"/>
+    <text x="240" y="150" font-size="12" font-weight="800" fill="#4f46e5">G1</text>
+    <text x="240" y="170" font-size="13" font-weight="700" fill="#0f172a">Provenance</text>
+    <text x="240" y="196">who wrote it?</text>
+    <text x="240" y="214">human or AI</text>
+    <text x="240" y="232">taint from the</text>
+    <text x="240" y="250">AI's context</text>
+
+    <rect x="336" y="128" width="100" height="160" rx="10" fill="#ffffff" stroke="#a5b4fc" stroke-width="2"/>
+    <text x="348" y="150" font-size="12" font-weight="800" fill="#4f46e5">G2</text>
+    <text x="348" y="170" font-size="13" font-weight="700" fill="#0f172a">Capabilities</text>
+    <text x="348" y="196">declared needs:</text>
+    <text x="348" y="214">net, fs, cpu,</text>
+    <text x="348" y="232">memory, time</text>
+    <text x="348" y="250" font-weight="700" fill="#b91c1c">default: deny</text>
+
+    <rect x="444" y="128" width="100" height="160" rx="10" fill="#ffffff" stroke="#a5b4fc" stroke-width="2"/>
+    <text x="456" y="150" font-size="12" font-weight="800" fill="#4f46e5">G3</text>
+    <text x="456" y="170" font-size="13" font-weight="700" fill="#0f172a">Static policy</text>
+    <text x="456" y="196">AST, not regex</text>
+    <text x="456" y="214">no eval / exec,</text>
+    <text x="456" y="232">subprocess,</text>
+    <text x="456" y="250">socket, ctypes</text>
+
+    <rect x="552" y="128" width="100" height="160" rx="10" fill="#ffffff" stroke="#fdba74" stroke-width="2"/>
+    <text x="564" y="150" font-size="12" font-weight="800" fill="#c2410c">G4</text>
+    <text x="564" y="170" font-size="13" font-weight="700" fill="#0f172a">Injection</text>
+    <text x="564" y="196">hidden Unicode,</text>
+    <text x="564" y="214">agent-directed</text>
+    <text x="564" y="232">text, encoded</text>
+    <text x="564" y="250">payloads</text>
+
+    <rect x="660" y="128" width="100" height="160" rx="10" fill="#ffffff" stroke="#fdba74" stroke-width="2"/>
+    <text x="672" y="150" font-size="12" font-weight="800" fill="#c2410c">G5</text>
+    <text x="672" y="170" font-size="13" font-weight="700" fill="#0f172a">Human review</text>
+    <text x="672" y="196">diff + taint +</text>
+    <text x="672" y="214">capabilities</text>
+    <text x="672" y="232">signed approval</text>
+    <text x="672" y="250">bound to hash</text>
+
+    <rect x="768" y="128" width="100" height="160" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="2"/>
+    <text x="780" y="150" font-size="12" font-weight="800" fill="#b45309">G6</text>
+    <text x="780" y="170" font-size="13" font-weight="700" fill="#0f172a">Sandbox</text>
+    <text x="780" y="196">L3 WASM first</text>
+    <text x="780" y="214">no network</text>
+    <text x="780" y="232">hard limits</text>
+    <text x="780" y="250">L4 only if trusted</text>
+
+    <rect x="876" y="128" width="100" height="160" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="2"/>
+    <text x="888" y="150" font-size="12" font-weight="800" fill="#15803d">G7</text>
+    <text x="888" y="170" font-size="13" font-weight="700" fill="#0f172a">Output gate</text>
+    <text x="888" y="196">outputs = data</text>
+    <text x="888" y="214">sanitise, cap</text>
+    <text x="888" y="232">inherit taint</text>
+    <text x="888" y="250">never instructions</text>
+  </g>
+  <line x1="978" y1="208" x2="996" y2="208" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- output -->
+  <rect x="998" y="128" width="162" height="160" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+  <text x="1014" y="152" font-size="12" font-weight="700" fill="#166534" letter-spacing="1">L2 OUTPUT</text>
+  <g font-size="12" fill="#334155">
+    <text x="1014" y="178">chart / table / value</text>
+    <text x="1014" y="198">sha256-addressed</text>
+    <text x="1014" y="218">run record: code hash,</text>
+    <text x="1014" y="236">env, reviewer, gates</text>
+    <text x="1014" y="262" font-weight="700" fill="#b91c1c">taint=untrusted kept</text>
+  </g>
+
+  <!-- reject path -->
+  <g stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 4">
+    <line x1="278" y1="290" x2="278" y2="318" marker-end="url(#r)"/>
+    <line x1="386" y1="290" x2="386" y2="318" marker-end="url(#r)"/>
+    <line x1="494" y1="290" x2="494" y2="318" marker-end="url(#r)"/>
+    <line x1="602" y1="290" x2="602" y2="318" marker-end="url(#r)"/>
+    <line x1="710" y1="290" x2="710" y2="318" marker-end="url(#r)"/>
+    <line x1="818" y1="290" x2="818" y2="318" marker-end="url(#r)"/>
+    <line x1="926" y1="290" x2="926" y2="318" marker-end="url(#r)"/>
+  </g>
+  <rect x="228" y="322" width="748" height="34" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="602" y="344" font-size="13" font-weight="700" text-anchor="middle" fill="#991b1b">✗ fail-closed: blocked, reason logged in provenance, nothing executed</text>
+
+  <!-- taint matrix -->
+  <text x="40" y="398" font-size="16" font-weight="700" fill="#0f172a">Taint rules: where the code came from decides how far it may go</text>
+  <g font-size="12.5">
+    <rect x="40" y="410" width="1120" height="30" rx="6" fill="#e2e8f0"/>
+    <text x="56" y="430" font-weight="700" fill="#0f172a">Code origin</text>
+    <text x="420" y="430" font-weight="700" fill="#0f172a">Human review (G5)</text>
+    <text x="680" y="430" font-weight="700" fill="#0f172a">Max level</text>
+    <text x="820" y="430" font-weight="700" fill="#0f172a">Network</text>
+    <text x="960" y="430" font-weight="700" fill="#0f172a">Auto re-run</text>
+
+    <text x="56" y="462" fill="#0f172a">Human-written, in a trusted document</text>
+    <text x="420" y="462" fill="#334155">required for L4</text>
+    <text x="680" y="462" fill="#334155">L4</text>
+    <text x="820" y="462" fill="#334155">declared only</text>
+    <text x="960" y="462" fill="#334155">no</text>
+    <line x1="40" y1="472" x2="1160" y2="472" stroke="#e2e8f0"/>
+
+    <text x="56" y="492" fill="#0f172a">AI-written, context only trust ≥ internal</text>
+    <text x="420" y="492" fill="#334155">required for L4</text>
+    <text x="680" y="492" fill="#334155">L4</text>
+    <text x="820" y="492" fill="#334155">declared only</text>
+    <text x="960" y="492" fill="#334155">no</text>
+    <line x1="40" y1="502" x2="1160" y2="502" stroke="#e2e8f0"/>
+
+    <rect x="40" y="503" width="1120" height="29" fill="#fffbeb"/>
+    <text x="56" y="522" fill="#0f172a">AI-written, context included external chunks</text>
+    <text x="420" y="522" fill="#334155">always</text>
+    <text x="680" y="522" font-weight="700" fill="#b45309">L3</text>
+    <text x="820" y="522" fill="#334155">none</text>
+    <text x="960" y="522" fill="#334155">no</text>
+
+    <rect x="40" y="533" width="1120" height="29" fill="#fef2f2"/>
+    <text x="56" y="552" fill="#0f172a">AI-written, context included untrusted chunks</text>
+    <text x="420" y="552" fill="#334155">always, two reviewers</text>
+    <text x="680" y="552" font-weight="700" fill="#b91c1c">L3</text>
+    <text x="820" y="552" font-weight="700" fill="#b91c1c">never</text>
+    <text x="960" y="552" fill="#334155">no</text>
+
+    <rect x="40" y="563" width="1120" height="29" fill="#fef2f2"/>
+    <text x="56" y="582" fill="#0f172a">Imported from an untrusted document / unknown origin</text>
+    <text x="420" y="582" fill="#334155">always</text>
+    <text x="680" y="582" font-weight="700" fill="#b91c1c">L3</text>
+    <text x="820" y="582" font-weight="700" fill="#b91c1c">never</text>
+    <text x="960" y="582" fill="#334155">no</text>
+  </g>
+</svg>

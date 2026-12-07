@@ -12,6 +12,7 @@ flowchart TB
       L["md2-llms-txt<br/>(AnswerDotAI/llms-txt)<br/>AI index profile"]
     end
     subgraph Deps["Dependencies (no fork)"]
+      F[mdformat + mdformat-md2]
       V[Vega-Lite / vega-interpreter]
       M[Mermaid]
       K[KaTeX]
@@ -51,6 +52,7 @@ flowchart TB
 | [bytecodealliance/wasmtime](https://github.com/bytecodealliance/wasmtime) | Apache-2.0 | WASM runtime for sandboxed stages | L3 |
 | [extism/extism](https://github.com/extism/extism) | BSD-3 | Plugin framework: pipeline stages as WASM plugins | L3 |
 | [micromark/micromark](https://github.com/micromark/micromark) + [remarkjs/remark](https://github.com/remarkjs/remark) | MIT | JS side (VS Code preview, web viewer) via a new `remark-md2` plugin | L0–L1 |
+| [hukkin/mdformat](https://github.com/hukkin/mdformat) | MIT | **Canonical formatter** for authors without Stencila (pre-commit). It checks that formatting does not change the rendered HTML. Extended with a new `mdformat-md2` plugin, not a fork. Stencila does not use or fork it. | n/a |
 
 ## 3. Candidates: possible future forks
 
@@ -78,6 +80,8 @@ Fork these only when there is a concrete change to make:
 | Repo | Purpose |
 | --- | --- |
 | `md2-cli` | The `md2` pipeline CLI (`ingest`, `select`, `budget`, `pack`, `render`, `verify`) |
+| `mdformat-md2` | mdformat plugin: keeps `md2:` annotations, link-title relations and info-string flags canonical; must pass the same conformance suite as `codec-md2` |
+| `md2-gate` | Execution gate G1–G7: taint propagation, capability policy, AST profiles, review signatures |
 | `remark-md2` | unified/remark plugin for JS tooling and previews |
 | `md2-vscode` | Preview, highlighting of annotations, trust and ID hover |
 | `md2-mcp` | MCP server exposing MD² chunks and bundles to agents |

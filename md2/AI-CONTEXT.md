@@ -112,6 +112,7 @@ MD² **cannot make prompt injection impossible**: a model can still be persuaded
 2. `untrusted` chunks are wrapped in explicit data delimiters in every view, and have links and images neutralised (no remote fetches, so nothing can be exfiltrated through image URLs).
 3. Invisible Unicode (tag characters, bidi overrides, zero-width) is stripped or flagged at ingest.
 4. Policy is configurable per pipeline, for example "drop `untrusted` chunks entirely for tool-using agents".
+5. **Taint follows AI output.** Anything an AI writes inherits the lowest trust level of its context. Code written after reading `untrusted` chunks can only run in the L3 sandbox, without network, after human review ([SECURITY.md §2](SECURITY.md#2-execution-gate-code-must-pass-restrictions-before-it-runs)).
 
 ## 6. Why not just XML, JSON or `llms.txt`?
 

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>MD² roadmap December 2026 to December 2027: six workstreams (spec, parser and model, package, AI pipelines, security, ecosystem) and milestones M0 to M6. Security runs in parallel from day one.</title>
+  <defs>
+    <linearGradient id="hdr" x1="0" x2="1">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#0891b2"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="1199" height="759" rx="18" fill="#f8fafc" stroke="#e2e8f0"/>
+
+  <text x="40" y="56" font-size="30" font-weight="800" fill="url(#hdr)">MD²</text>
+  <text x="112" y="56" font-size="22" font-weight="600" fill="#0f172a">roadmap · Dec 2026 → Dec 2027</text>
+  <text x="40" y="84" font-size="14.5" fill="#475569">Six parallel workstreams. Security is not a phase at the end: it starts on day one and gates every milestone. Dates are indicative targets.</text>
+
+  <!-- month grid: x0=200, 75px per month -->
+  <g font-size="12" fill="#64748b" text-anchor="middle">
+    <text x="237" y="140">Dec</text><text x="312" y="140">Jan</text><text x="387" y="140">Feb</text>
+    <text x="462" y="140">Mar</text><text x="537" y="140">Apr</text><text x="612" y="140">May</text>
+    <text x="687" y="140">Jun</text><text x="762" y="140">Jul</text><text x="837" y="140">Aug</text>
+    <text x="912" y="140">Sep</text><text x="987" y="140">Oct</text><text x="1062" y="140">Nov</text>
+    <text x="1137" y="140">Dec</text>
+  </g>
+  <text x="237" y="122" font-size="11" fill="#94a3b8" text-anchor="middle">2026</text>
+  <text x="312" y="122" font-size="11" fill="#94a3b8" text-anchor="middle">2027</text>
+  <g stroke="#e2e8f0">
+    <line x1="200" y1="148" x2="200" y2="575"/><line x1="275" y1="148" x2="275" y2="575"/>
+    <line x1="350" y1="148" x2="350" y2="575"/><line x1="425" y1="148" x2="425" y2="575"/>
+    <line x1="500" y1="148" x2="500" y2="575"/><line x1="575" y1="148" x2="575" y2="575"/>
+    <line x1="650" y1="148" x2="650" y2="575"/><line x1="725" y1="148" x2="725" y2="575"/>
+    <line x1="800" y1="148" x2="800" y2="575"/><line x1="875" y1="148" x2="875" y2="575"/>
+    <line x1="950" y1="148" x2="950" y2="575"/><line x1="1025" y1="148" x2="1025" y2="575"/>
+    <line x1="1100" y1="148" x2="1100" y2="575"/><line x1="1175" y1="148" x2="1175" y2="575"/>
+  </g>
+
+  <!-- milestones row -->
+  <g font-size="11.5" font-weight="700" text-anchor="middle">
+    <path d="M215 160 l8 8 l-8 8 l-8 -8 z" fill="#16a34a"/><text x="215" y="190" fill="#166534">M0 ✓</text>
+    <path d="M575 160 l8 8 l-8 8 l-8 -8 z" fill="#4f46e5"/><text x="575" y="190" fill="#3730a3">M1</text>
+    <path d="M725 160 l8 8 l-8 8 l-8 -8 z" fill="#4f46e5"/><text x="725" y="190" fill="#3730a3">M2</text>
+    <path d="M800 160 l8 8 l-8 8 l-8 -8 z" fill="#4f46e5"/><text x="800" y="190" fill="#3730a3">M3</text>
+    <path d="M990 160 l8 8 l-8 8 l-8 -8 z" fill="#4f46e5"/><text x="985" y="190" fill="#3730a3">M4</text>
+    <path d="M1025 160 l8 8 l-8 8 l-8 -8 z" fill="#dc2626"/><text x="1030" y="190" fill="#991b1b">M5</text>
+    <path d="M1167 160 l8 8 l-8 8 l-8 -8 z" fill="#4f46e5"/><text x="1162" y="190" fill="#3730a3">M6</text>
+  </g>
+  <!-- today -->
+  <line x1="215" y1="198" x2="215" y2="575" stroke="#16a34a" stroke-width="2" stroke-dasharray="5 4"/>
+
+  <!-- lane labels -->
+  <g font-size="13.5" font-weight="700" fill="#0f172a">
+    <text x="40" y="233">Spec &amp; format</text>
+    <text x="40" y="293">Parser &amp; model</text>
+    <text x="40" y="353">Package</text>
+    <text x="40" y="413">AI pipelines</text>
+    <text x="40" y="473" fill="#991b1b">Security</text>
+    <text x="40" y="533">Ecosystem</text>
+  </g>
+  <g font-size="11" fill="#64748b">
+    <text x="40" y="249">md2-commonmark-spec</text>
+    <text x="40" y="309">md2-markdown-rs</text>
+    <text x="40" y="369">md-squared</text>
+    <text x="40" y="429">md2-repomix, md2-cli</text>
+    <text x="40" y="489">all repos</text>
+    <text x="40" y="549">plugins, upstream</text>
+  </g>
+
+  <!-- bars -->
+  <g font-size="11.5" font-weight="600">
+    <!-- spec -->
+    <rect x="202" y="212" width="146" height="36" rx="8" fill="#818cf8"/><text x="275" y="234" text-anchor="middle" fill="#fff">Phase 0 research…</text>
+    <rect x="352" y="212" width="221" height="36" rx="8" fill="#c7d2fe"/><text x="462" y="234" text-anchor="middle" fill="#312e81">Spec v0.1 + conformance suite</text>
+    <rect x="577" y="212" width="146" height="36" rx="8" fill="#c7d2fe"/><text x="650" y="234" text-anchor="middle" fill="#312e81">mdformat-md2</text>
+    <rect x="952" y="212" width="221" height="36" rx="8" fill="#c7d2fe"/><text x="1062" y="234" text-anchor="middle" fill="#312e81">Spec v0.9 → 1.0 RC</text>
+    <!-- parser -->
+    <rect x="352" y="272" width="146" height="36" rx="8" fill="#a5f3fc"/><text x="425" y="294" text-anchor="middle" fill="#164e63">parser annotations</text>
+    <rect x="502" y="272" width="296" height="36" rx="8" fill="#a5f3fc"/><text x="650" y="294" text-anchor="middle" fill="#164e63">codec-md2: lossless text ↔ model round-trip</text>
+    <!-- package -->
+    <rect x="652" y="332" width="221" height="36" rx="8" fill="#fbcfe8"/><text x="762" y="354" text-anchor="middle" fill="#831843">.md2z manifest + assets</text>
+    <rect x="877" y="332" width="111" height="36" rx="8" fill="#fbcfe8"/><text x="932" y="354" text-anchor="middle" fill="#831843">verify + sign</text>
+    <!-- AI -->
+    <rect x="352" y="392" width="146" height="36" rx="8" fill="#ddd6fe"/><text x="425" y="414" text-anchor="middle" fill="#4c1d95">repomix md2 style</text>
+    <rect x="502" y="392" width="221" height="36" rx="8" fill="#ddd6fe"/><text x="612" y="414" text-anchor="middle" fill="#4c1d95">md2 CLI: select · budget · pack</text>
+    <rect x="727" y="392" width="221" height="36" rx="8" fill="#ddd6fe"/><text x="837" y="414" text-anchor="middle" fill="#4c1d95">llm views · llms.txt · md2-mcp</text>
+    <rect x="952" y="392" width="146" height="36" rx="8" fill="#ddd6fe"/><text x="1025" y="414" text-anchor="middle" fill="#4c1d95">WASM stage plugins</text>
+    <!-- security -->
+    <rect x="202" y="452" width="146" height="36" rx="8" fill="#dc2626"/><text x="275" y="474" text-anchor="middle" fill="#fff">threat model ✓</text>
+    <rect x="352" y="452" width="146" height="36" rx="8" fill="#fecaca"/><text x="425" y="474" text-anchor="middle" fill="#7f1d1d">trust + taint spec</text>
+    <rect x="502" y="452" width="146" height="36" rx="8" fill="#fecaca"/><text x="575" y="474" text-anchor="middle" fill="#7f1d1d">injection corpus in CI</text>
+    <rect x="652" y="452" width="221" height="36" rx="8" fill="#fecaca"/><text x="762" y="474" text-anchor="middle" fill="#7f1d1d">execution gate G1–G7</text>
+    <rect x="877" y="452" width="146" height="36" rx="8" fill="#fecaca"/><text x="950" y="474" text-anchor="middle" fill="#7f1d1d">L3 Pyodide sandbox</text>
+    <rect x="1027" y="452" width="146" height="36" rx="8" fill="#fecaca"/><text x="1100" y="474" text-anchor="middle" fill="#7f1d1d">external audit</text>
+    <!-- ecosystem -->
+    <rect x="652" y="512" width="221" height="36" rx="8" fill="#e2e8f0"/><text x="762" y="534" text-anchor="middle" fill="#1e293b">remark-md2 + VS Code preview</text>
+    <rect x="877" y="512" width="146" height="36" rx="8" fill="#e2e8f0"/><text x="950" y="534" text-anchor="middle" fill="#1e293b">upstream PRs</text>
+    <rect x="1027" y="512" width="146" height="36" rx="8" fill="#e2e8f0"/><text x="1100" y="534" text-anchor="middle" fill="#1e293b">v1.0 RC launch</text>
+  </g>
+
+  <!-- legend -->
+  <text x="40" y="612" font-size="15" font-weight="700" fill="#0f172a">Milestones</text>
+  <g font-size="12.5" fill="#334155">
+    <text x="40" y="640"><tspan font-weight="700" fill="#166534">M0 ✓</tspan>  Concept, forks, threat model published</text>
+    <text x="40" y="664"><tspan font-weight="700" fill="#3730a3">M1</tspan>  Spec v0.1 with conformance + injection tests</text>
+    <text x="40" y="688"><tspan font-weight="700" fill="#3730a3">M2</tspan>  First end-to-end AI context pipeline demo</text>
+    <text x="40" y="712"><tspan font-weight="700" fill="#3730a3">M3</tspan>  Lossless round-trip for every schema node type</text>
+    <text x="600" y="640"><tspan font-weight="700" fill="#3730a3">M4</tspan>  .md2z package: pack, verify, sign</text>
+    <text x="600" y="664"><tspan font-weight="700" fill="#991b1b">M5</tspan>  Execution gate + sandbox: code runs only after G1–G7</text>
+    <text x="600" y="688"><tspan font-weight="700" fill="#3730a3">M6</tspan>  v1.0 release candidate after external security audit</text>
+    <text x="600" y="712" fill="#64748b">Dark = done · medium = in progress · light = planned · dashed = today</text>
+  </g>
+</svg>

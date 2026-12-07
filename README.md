@@ -65,7 +65,13 @@ A document is **data**. Opening, previewing, packing or feeding it to an AI **ne
   <img src="md2/assets/md2-security-ladder.svg" alt="MD² capability ladder from L0 text to L4 native execution" width="100%">
 </p>
 
-→ **[md2/SECURITY.md](md2/SECURITY.md)**: capability ladder, 13-item threat model, defaults per context.
+Before any code runs it must pass a **fail-closed execution gate**: provenance & taint → capabilities (default deny) → static policy → prompt-injection screening → signed human review → sandbox → output gate. **Code an AI wrote after reading untrusted content is tainted**: it is capped at the WASM sandbox, never gets network access and always needs human review.
+
+<p align="center">
+  <img src="md2/assets/md2-execution-gate.svg" alt="MD² execution gate G1 to G7 with taint rules" width="100%">
+</p>
+
+→ **[md2/SECURITY.md](md2/SECURITY.md)**: capability ladder, execution gate, taint rules, 17-item threat model, defaults per context.
 
 ## The question
 
@@ -211,20 +217,25 @@ MD² is built from existing open source. We fork only what we will change:
 | [md2-repomix](https://github.com/clickbytes/md2-repomix) | yamadashy/repomix | `md2` output style: repo → AI context chunks |
 | [md2-llms-txt](https://github.com/clickbytes/md2-llms-txt) | AnswerDotAI/llms-txt | `llms.txt` as an MD² view + profile |
 
-Dependencies (Vega-Lite, Mermaid, KaTeX, DOMPurify, Pyodide, wasmtime/Extism) and future fork candidates are in **[md2/FORKS.md](md2/FORKS.md)**.
+Dependencies (Vega-Lite, Mermaid, KaTeX, DOMPurify, Pyodide, wasmtime/Extism, **mdformat** as the canonical formatter via a new `mdformat-md2` plugin) and future fork candidates are in **[md2/FORKS.md](md2/FORKS.md)**.
 
 ## Roadmap
 
-| Phase | Goal | Deliverables |
-| --- | --- | --- |
-| **0 · Research** *(now)* | Understand the ground | Vision, landscape, Markdown limitations, security model, forks, gap analysis of `codec-markdown` |
-| **1 · Notation** | Text layer spec | `SPEC-text` v0.1, conformance examples, “renders on GitHub” test corpus |
-| **2 · Model mapping** | Lossless text ↔ model | MD² codec in `rust/codec-md2` (built on `codec-markdown`), round-trip tests |
-| **3 · Package** | `.md2z` container | Manifest schema, content-addressed assets, pack/unpack CLI |
-| **4 · AI pipelines & tooling** | Make it usable | `md2` CLI stages, `md2-repomix` ingest, LLM views, `md2-mcp`, VS Code preview |
-| **5 · Community** | Upstream & standardise | Propose changes back to Stencila, public spec, test suite |
+<p align="center">
+  <img src="md2/assets/md2-roadmap.svg" alt="MD² roadmap Dec 2026 to Dec 2027: six workstreams and milestones M0 to M6" width="100%">
+</p>
 
-Details and open questions: **[md2/ROADMAP.md](md2/ROADMAP.md)**.
+| | Target | Milestone | Security gate |
+| --- | --- | --- | --- |
+| **M0** ✓ | Dec 2026 | Concept, forks, threat model | Threat model v0 |
+| **M1** | Apr 2027 | Spec v0.1 + conformance suite | Trust/taint in spec, prompt-injection corpus in CI |
+| **M2** | Jun 2027 | First AI-context pipeline (repomix → select → budget → pack → llm view) | Untrusted chunks fenced, exfiltration links neutralised |
+| **M3** | Jul 2027 | Lossless text ↔ model round-trip | Parser fuzzing |
+| **M4** | Oct 2027 | `.md2z` package: pack, verify, sign | Zip-slip / bomb tests, signatures |
+| **M5** | Oct 2027 | **Execution gate G1–G7 + L3 sandbox** | Red team: poisoned context must not get code past L3 |
+| **M6** | Dec 2027 | v1.0 release candidate | External security audit |
+
+Security runs in parallel from day one, and **no milestone before M5 executes document code at all**. Details, workstreams and risks: **[md2/ROADMAP.md](md2/ROADMAP.md)**.
 
 ## Repository layout
 
