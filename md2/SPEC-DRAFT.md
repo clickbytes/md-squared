@@ -54,7 +54,7 @@ open  := "<!--" WS "md2:" type ( WS "#" id )? ( WS key "=" value )* WS "-->"
 close := "<!--" WS "/md2" ( ":" type )? WS "-->"
 ```
 
-Candidate block types: `figure`, `table`, `claim`, `hypothesis`, `evidence`, `section`, `include`, `instruction`, `suggestion`, `aside`.
+Candidate block types: `figure`, `table`, `claim`, `hypothesis`, `evidence`, `section`, `include`, `instruction`, `suggestion`, `aside`, `context`, `summary`, `chart`.
 
 **Single-line form** for annotating the *next* block only:
 
@@ -109,7 +109,61 @@ $$ E = mc^2 $$
 - Every annotated node MAY carry `#id`; tools MUST assign one when missing (`fig-1`, `c-3`, …) and MUST keep it across reorders.
 - IDs are the anchor for links, comments, AI edit operations and provenance records.
 
-## 9. Package: `.md2z` (T3)
+## 9. AI context annotations (T2)
+
+See [AI-CONTEXT.md](AI-CONTEXT.md) for the rationale.
+
+```markdown
+<!-- md2:context #auth-flow src=repo:src/auth.ts@a1b2c3 trust=internal priority=high tags=auth,api -->
+## Login flow
+Tokens are refreshed 60 s before expiry.
+<!-- /md2 -->
+
+<!-- md2:summary for=#auth-flow -->
+Login tokens refresh 60 s before expiry.
+
+<!-- md2:instruction #i1 trust=system -->
+Answer only from the provided chunks and cite them by ID.
+```
+
+| Attribute | Values | Set by |
+| --- | --- | --- |
+| `src` | `repo:<path>@<commit>`, `docs:<path>`, `https://…`, `doi:…` | ingest |
+| `trust` | `system` · `internal` · `external` · `untrusted` | ingest / author |
+| `by` | `human:<id>` · `ai:<model>` · `tool:<name>` | author / ingest |
+| `reviewed` | `true` · `false` | reviewer |
+| `priority` | `high` · `normal` · `low` | author / rank stage |
+| `tokens` | integer (computed, never hand-written) | tooling |
+| `updated` | ISO date | ingest |
+| `tags` | comma list | author / ingest |
+
+Rules:
+1. Tooling MUST NOT render a block as an *instruction* unless it is `md2:instruction` with `trust` at or above the pipeline's threshold.
+2. Pipeline stages MUST preserve `src`, `trust`, `by` and `reviewed`.
+3. Ingest MUST strip or flag invisible Unicode (tag characters, bidi overrides, zero-width) in `external`/`untrusted` chunks.
+
+## 10. Charts and diagrams (T1 + T3)
+
+Visuals are **declarative** (capability level L1, see [SECURITY.md](SECURITY.md)).
+
+````markdown
+```vega-lite md2:chart #fig-recall data=sha256:4be1….csv
+{ "mark": "bar",
+  "encoding": { "x": {"field": "group", "type": "nominal"},
+                "y": {"field": "recall", "type": "quantitative"} } }
+```
+
+```mermaid
+flowchart LR
+  A[Ingest] --> B[Select] --> C[Pack]
+```
+````
+
+- `data=` MUST reference a hashed asset. Remote `data.url` values are rejected.
+- Packages SHOULD carry a pre-rendered SVG fallback (an L2 output) for viewers without a renderer.
+- LLM views render charts as **data table + encoding summary**, not as images.
+
+## 11. Package: `.md2z` (T3)
 
 A Zstandard-compressed container. **Candidate** internal layout (format choice open: tar, zip or CBOR stream):
 
@@ -130,7 +184,7 @@ Invariants:
 2. `model.cbor` alone is a complete document.
 3. `encode(model.cbor) ≡ doc.md2` for canonical formatting.
 
-## 10. Open questions
+## 12. Open questions
 
 | # | Question | Options |
 | --- | --- | --- |
@@ -141,3 +195,6 @@ Invariants:
 | Q5 | Relation vocabulary | Stencila Schema only · + schema.org · + custom namespaces |
 | Q6 | Provenance granularity | per block · per inline span · per character range |
 | Q7 | Upstream strategy | new codec `codec-md2` · profile of `codec-markdown` · contribute to `.smd` directly |
+| Q8 | Token counts | per-tokenizer map (`tokens.<tokenizer>=…`) · one reference tokenizer · bytes only |
+| Q9 | Instruction threshold | fixed `internal` · configurable per pipeline · per-agent policy file |
+| Q10 | Chart fallback | always embed SVG fallback · only in `.md2z` · never |

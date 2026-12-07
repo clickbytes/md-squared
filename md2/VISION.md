@@ -60,6 +60,10 @@ The same model renders for different audiences:
 - **Knowledge graphs**: claims, evidence and links exported as linked data.
 - **Computation**: executable chunks with cached, reproducible outputs.
 
+### Why this matters most for AI
+
+The same properties that make documents lossless for tools make them **the best raw material for AI context**: chunks with IDs, provenance and trust levels, token-aware summaries, charts as data, and a hash manifest of exactly what a model was shown. MD² files compose through **pipelines** (ingest → select → rank → redact → budget → pack → render), so context becomes engineered, reproducible and auditable. See [AI-CONTEXT.md](AI-CONTEXT.md).
+
 ## 4. What success looks like
 
 1. A researcher writes `paper.md2` in any editor. It renders correctly on GitHub with **zero** MD² tooling.
@@ -67,6 +71,8 @@ The same model renders for different audiences:
 3. A colleague opens `paper.md2z` in any MD²-aware tool, *or* simply unzips it and reads the Markdown.
 4. An AI agent proposes edits by node ID. Provenance records exactly which paragraphs it touched.
 5. Converting to DOCX, JATS, LaTeX or HTML and back **loses nothing** that the model knows.
+6. A pipeline assembles a 32k-token context from repo, docs and web pages; the answer cites chunk IDs, and `md2 verify` proves every citation.
+7. Nothing executes on open. Charts are declarative; Python runs only when someone asks, in a sandbox ([SECURITY.md](SECURITY.md)).
 
 ## 5. Non-goals (for now)
 

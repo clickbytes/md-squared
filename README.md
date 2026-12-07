@@ -2,7 +2,8 @@
   <img src="md2/assets/md2-logo.svg" alt="MD²" width="260">
 
   <h3>Markdown, squared.</h3>
-  <p><strong>A notation people can read anywhere + a document model that never loses information.</strong></p>
+  <p><strong>The document format for humans <em>and</em> AI context.</strong><br>
+  A notation people can read anywhere + a model that never loses information + pipelines that compose auditable context.</p>
 
   <p>
     <img alt="status" src="https://img.shields.io/badge/status-concept-8b5cf6">
@@ -12,9 +13,13 @@
   </p>
 
   <a href="md2/VISION.md">Vision</a> •
+  <a href="md2/AI-CONTEXT.md">AI context</a> •
+  <a href="md2/SECURITY.md">Security</a> •
+  <a href="md2/MARKDOWN-LIMITATIONS.md">Markdown limits</a> •
   <a href="md2/SPEC-DRAFT.md">Spec draft</a> •
   <a href="md2/LANDSCAPE.md">Landscape</a> •
   <a href="md2/ROADMAP.md">Roadmap</a> •
+  <a href="md2/FORKS.md">Forks</a> •
   <a href="md2/examples/hello.md2">Example</a> •
   <a href="UPSTREAM_README.md">Upstream README</a>
 </div>
@@ -25,6 +30,42 @@
 > **MD² is a concept-stage fork of [Stencila](https://github.com/stencila/stencila).**
 > Nothing here is a stable format yet. The `md2` branch (default) holds the MD² vision and specs;
 > `main` tracks upstream Stencila unchanged so we can keep pulling their work.
+
+## MD² for AI context, first and foremost
+
+Markdown is already how we feed AI: system prompts, `AGENTS.md`, `llms.txt`, RAG corpora. But Markdown has **no chunk IDs, no metadata, no trust boundaries, no token budgets and no record of what the model actually saw**. MD² adds exactly that, invisibly, and makes context **composable with pipelines**: every stage reads MD² and writes MD².
+
+<p align="center">
+  <img src="md2/assets/md2-ai-pipeline.svg" alt="MD² AI context pipeline: sources, ingest, MD² chunks, pipeline stages, context bundle, model, answer with provenance" width="100%">
+</p>
+
+```sh
+# design sketch, not implemented yet
+md2 cat code.md2 docs.md2 web.md2   | md2 select --tags auth | md2 rank --query "login timeouts"   | md2 redact --secrets | md2 budget --tokens 32k   | md2 pack -o context.md2z        # hash manifest: exactly what the model saw
+md2 render context.md2z --view llm --style xml
+```
+
+| AI pipeline need | Plain Markdown | MD² |
+| --- | --- | --- |
+| Meaningful chunks | heading / char-count heuristics | `md2:context #id` blocks |
+| Verifiable citations | ✗ | answers cite `#id`, checked against hashes |
+| Instructions vs data | same text, so prompt-injection prone | `trust=` levels, untrusted text fenced as data |
+| Token budget | truncate from the end | `tokens=`, `priority=`, summaries |
+| Charts | pixels | Vega-Lite spec + data that a text model can read |
+| Audit / replay | prompt discarded | `context.md2z` manifest + stage log |
+| AI-written content | indistinguishable | `by=ai:<model>` provenance |
+
+→ **[md2/AI-CONTEXT.md](md2/AI-CONTEXT.md)**
+
+## Safe by default: execution comes last
+
+A document is **data**. Opening, previewing, packing or feeding it to an AI **never executes code**. Charts and diagrams are **declarative** (Vega-Lite + hashed data, Mermaid, math), so they are safe, diffable and readable by AI. Python and other code runs **last**: opt-in, sandboxed (Pyodide/WASM), and its results are stored as signed static outputs.
+
+<p align="center">
+  <img src="md2/assets/md2-security-ladder.svg" alt="MD² capability ladder from L0 text to L4 native execution" width="100%">
+</p>
+
+→ **[md2/SECURITY.md](md2/SECURITY.md)**: capability ladder, 13-item threat model, defaults per context.
 
 ## The question
 
@@ -122,6 +163,23 @@ Recall rose by 12%.
 
 See the full proposal in **[md2/SPEC-DRAFT.md](md2/SPEC-DRAFT.md)**.
 
+## Markdown's concrete limitations
+
+We catalogued **36 concrete limitations** of CommonMark/GFM in 8 areas, each mapped to an MD² fix:
+
+| Area | # | Examples | MD² fix |
+| --- | :---: | --- | --- |
+| Structure & identity | 5 | no block IDs, no figures/captions, no includes | invisible `md2:` annotations |
+| Metadata & semantics | 5 | front matter not in CommonMark, untyped links | attributes, typed relations |
+| Content types | 6 | minimal tables, math not in CM, charts are pictures | model + declarative charts |
+| Fidelity & interop | 4 | dialect fragmentation, `:::` misrenders | one conformance rule, canonical formatter |
+| Security | 4 | raw HTML, auto-loading remote images | no raw HTML, hash-pinned assets |
+| Packaging | 3 | a "document" is really a folder | `.md2z` container |
+| Computation | 2 | inert code, no safety model | capability ladder |
+| AI context | 7 | no chunks, no provenance, no trust | chunks, `trust`, `by=`, manifest |
+
+→ **[md2/MARKDOWN-LIMITATIONS.md](md2/MARKDOWN-LIMITATIONS.md)**
+
 ## Landscape
 
 MD² stands on the shoulders of many projects. What we borrow from each is in **[md2/LANDSCAPE.md](md2/LANDSCAPE.md)**.
@@ -141,15 +199,29 @@ MD² stands on the shoulders of many projects. What we borrow from each is in **
 | [EPUB](https://www.w3.org/TR/epub-33/) | Text + media container | `.epub` | Container + manifest (OCF) |
 | [OpenDocument](https://www.oasis-open.org/committees/office/) | Office container standard | `.odt` / `.fodt` | Dual form: flat vs packaged |
 
+## Forks
+
+MD² is built from existing open source. We fork only what we will change:
+
+| Fork | Upstream | Role |
+| --- | --- | --- |
+| [md-squared](https://github.com/clickbytes/md-squared) *(this repo)* | stencila/stencila | Document model, codecs, hub |
+| [md2-markdown-rs](https://github.com/clickbytes/md2-markdown-rs) | wooorm/markdown-rs | The parser Stencila uses; MD² annotations with source positions |
+| [md2-commonmark-spec](https://github.com/clickbytes/md2-commonmark-spec) | commonmark/commonmark-spec | Executable spec + conformance tests |
+| [md2-repomix](https://github.com/clickbytes/md2-repomix) | yamadashy/repomix | `md2` output style: repo → AI context chunks |
+| [md2-llms-txt](https://github.com/clickbytes/md2-llms-txt) | AnswerDotAI/llms-txt | `llms.txt` as an MD² view + profile |
+
+Dependencies (Vega-Lite, Mermaid, KaTeX, DOMPurify, Pyodide, wasmtime/Extism) and future fork candidates are in **[md2/FORKS.md](md2/FORKS.md)**.
+
 ## Roadmap
 
 | Phase | Goal | Deliverables |
 | --- | --- | --- |
-| **0 · Research** *(now)* | Understand the ground | Vision, landscape, gap analysis of Stencila's `codec-markdown` |
+| **0 · Research** *(now)* | Understand the ground | Vision, landscape, Markdown limitations, security model, forks, gap analysis of `codec-markdown` |
 | **1 · Notation** | Text layer spec | `SPEC-text` v0.1, conformance examples, “renders on GitHub” test corpus |
 | **2 · Model mapping** | Lossless text ↔ model | MD² codec in `rust/codec-md2` (built on `codec-markdown`), round-trip tests |
 | **3 · Package** | `.md2z` container | Manifest schema, content-addressed assets, pack/unpack CLI |
-| **4 · Tooling** | Make it usable | `stencila convert` support, VS Code preview, LLM view, graph export |
+| **4 · AI pipelines & tooling** | Make it usable | `md2` CLI stages, `md2-repomix` ingest, LLM views, `md2-mcp`, VS Code preview |
 | **5 · Community** | Upstream & standardise | Propose changes back to Stencila, public spec, test suite |
 
 Details and open questions: **[md2/ROADMAP.md](md2/ROADMAP.md)**.
@@ -163,8 +235,12 @@ md-squared/            (fork of stencila/stencila)
 ├─ NOTICE.md           ← fork & attribution notice
 ├─ md2/                ← everything MD²-specific
 │  ├─ VISION.md
+│  ├─ AI-CONTEXT.md     ← MD² as AI context, pipelines
+│  ├─ SECURITY.md       ← capability ladder, threat model
+│  ├─ MARKDOWN-LIMITATIONS.md
 │  ├─ SPEC-DRAFT.md
 │  ├─ LANDSCAPE.md
+│  ├─ FORKS.md          ← forks, dependencies, candidates
 │  ├─ ROADMAP.md
 │  ├─ assets/          ← diagrams, logo
 │  └─ examples/        ← sample .md2 documents

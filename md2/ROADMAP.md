@@ -16,9 +16,13 @@ flowchart LR
 
 - [x] Fork Stencila as the foundation (`clickbytes/md-squared`)
 - [x] Write the vision, landscape and draft spec
+- [x] Position MD² as an AI-context format ([AI-CONTEXT.md](AI-CONTEXT.md))
+- [x] Security model: capability ladder, execution last ([SECURITY.md](SECURITY.md))
+- [x] Catalogue Markdown's concrete limitations ([MARKDOWN-LIMITATIONS.md](MARKDOWN-LIMITATIONS.md))
+- [x] Fork parser, spec, repomix and llms-txt ([FORKS.md](FORKS.md))
 - [ ] Gap analysis: list every Stencila Schema node type and whether `.smd` encodes it losslessly
 - [ ] "Renders on GitHub" corpus: the same sample in `.smd`, MyST, Quarto and MD², with screenshots
-- [ ] Decide open questions Q1–Q7 in [SPEC-DRAFT.md](SPEC-DRAFT.md#10-open-questions)
+- [ ] Decide open questions Q1–Q10 in [SPEC-DRAFT.md](SPEC-DRAFT.md#12-open-questions)
 
 **Exit criteria:** a written decision record for each open question.
 
@@ -51,8 +55,13 @@ flowchart LR
 - [ ] `md2 pack` / `md2 unpack` / `md2 verify`
 - [ ] Benchmarks against CBOR+Zstd, JSON+Zip, `.ipynb`, `.docx`
 
-## Phase 4 · Tooling
+## Phase 4 · AI pipelines & tooling
 
+- [ ] `md2-cli`: `ingest`, `cat`, `select`, `rank`, `redact`, `budget`, `pack`, `render`, `verify`
+- [ ] `md2` output style in **md2-repomix** (first real ingest source)
+- [ ] `llms.txt` view in **md2-llms-txt**
+- [ ] `md2-mcp`: serve chunks and bundles to agents over MCP
+- [ ] Pipeline stages as sandboxed WASM plugins (Extism)
 - [ ] `stencila convert` support for `md2` / `md2z`
 - [ ] VS Code preview and syntax highlighting for annotations
 - [ ] LLM view with ID-addressable edit operations and provenance
