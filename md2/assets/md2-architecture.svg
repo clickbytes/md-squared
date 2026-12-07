@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>MD² architecture: Text layer, Document model, Package layer, Views</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <linearGradient id="hdr" x1="0" x2="1">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#0891b2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- card -->
+  <rect x="0.5" y="0.5" width="1199" height="719" rx="18" fill="#f8fafc" stroke="#e2e8f0"/>
+
+  <!-- title -->
+  <text x="48" y="64" font-size="34" font-weight="800" fill="url(#hdr)">MD²</text>
+  <text x="128" y="64" font-size="22" font-weight="600" fill="#0f172a">= Markdown × Model</text>
+  <text x="48" y="94" font-size="15" fill="#475569">Two problems, two layers: a notation people can read anywhere, and a model that never loses information.</text>
+
+  <!-- ============ column 1: text layer ============ -->
+  <rect x="48" y="128" width="340" height="380" rx="14" fill="#ffffff" stroke="#c7d2fe" stroke-width="2"/>
+  <rect x="48" y="128" width="340" height="44" rx="14" fill="#eef2ff"/>
+  <rect x="48" y="158" width="340" height="14" fill="#eef2ff"/>
+  <text x="68" y="157" font-size="16" font-weight="700" fill="#3730a3">① Text layer</text>
+  <text x="370" y="157" font-size="13" text-anchor="end" fill="#4338ca" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">doc.md²</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">
+    <text x="68" y="200" fill="#64748b">---</text>
+    <text x="68" y="218" fill="#0f172a">title: Coffee &amp; memory</text>
+    <text x="68" y="236" fill="#64748b">---</text>
+    <text x="68" y="262" fill="#1e40af"># Results</text>
+    <text x="68" y="288" fill="#94a3b8">&lt;!-- md2:figure #fig-recall --&gt;</text>
+    <text x="68" y="306" fill="#0f172a">![Recall](sha256:9f2c…png)</text>
+    <text x="68" y="324" fill="#0f172a">Recall rose by 12%.</text>
+    <text x="68" y="342" fill="#94a3b8">&lt;!-- /md2 --&gt;</text>
+    <text x="68" y="368" fill="#0f172a">Supports [H1](#h1 "md2:supports").</text>
+    <text x="68" y="394" fill="#64748b">```python md2:exec</text>
+    <text x="68" y="412" fill="#0f172a">plot(recall)</text>
+    <text x="68" y="430" fill="#64748b">```</text>
+  </g>
+  <text x="68" y="466" font-size="13" fill="#334155">✔ valid CommonMark</text>
+  <text x="68" y="486" font-size="13" fill="#334155">✔ renders sensibly on GitHub, VS Code, Obsidian</text>
+
+  <!-- ============ column 2: model ============ -->
+  <rect x="430" y="128" width="340" height="380" rx="14" fill="#ffffff" stroke="#a5f3fc" stroke-width="2"/>
+  <rect x="430" y="128" width="340" height="44" rx="14" fill="#ecfeff"/>
+  <rect x="430" y="158" width="340" height="14" fill="#ecfeff"/>
+  <text x="450" y="157" font-size="16" font-weight="700" fill="#155e75">② Document model</text>
+  <text x="752" y="157" font-size="13" text-anchor="end" fill="#0e7490">Stencila Schema</text>
+
+  <g font-size="13">
+    <rect x="545" y="192" width="110" height="30" rx="8" fill="#cffafe" stroke="#67e8f9"/>
+    <text x="600" y="212" text-anchor="middle" font-weight="700" fill="#164e63">Article</text>
+    <path d="M600 222 V240 M480 240 H720 M480 240 V254 M560 240 V254 M640 240 V254 M720 240 V254" stroke="#94a3b8" fill="none"/>
+    <rect x="446" y="254" width="68" height="28" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="480" y="273" text-anchor="middle" fill="#0f172a">Heading</text>
+    <rect x="526" y="254" width="68" height="28" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="560" y="273" text-anchor="middle" fill="#0f172a">Figure</text>
+    <rect x="606" y="254" width="68" height="28" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="640" y="273" text-anchor="middle" fill="#0f172a">Claim</text>
+    <rect x="686" y="254" width="68" height="28" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="720" y="273" text-anchor="middle" font-size="11.5" fill="#0f172a">CodeChunk</text>
+    <path d="M560 282 V300 M640 282 V300" stroke="#94a3b8" fill="none"/>
+    <rect x="516" y="300" width="88" height="28" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="560" y="319" text-anchor="middle" font-size="12" fill="#0f172a">ImageObject</text>
+    <rect x="610" y="300" width="80" height="28" rx="7" fill="#fef3c7" stroke="#fcd34d"/>
+    <text x="650" y="319" text-anchor="middle" font-size="12" fill="#78350f">supports→H1</text>
+  </g>
+  <text x="450" y="366" font-size="13.5" font-weight="600" fill="#0f172a">One typed tree, every node has:</text>
+  <g font-size="13" fill="#334155">
+    <text x="450" y="390">• a stable ID (survives edits &amp; reorders)</text>
+    <text x="450" y="412">• provenance (human / AI / imported)</text>
+    <text x="450" y="434">• typed relations → knowledge graph</text>
+    <text x="450" y="456">• full fidelity: nothing dropped</text>
+  </g>
+  <text x="450" y="486" font-size="13" fill="#334155">✔ reuse 40+ Stencila codecs</text>
+
+  <!-- ============ column 3: package ============ -->
+  <rect x="812" y="128" width="340" height="380" rx="14" fill="#ffffff" stroke="#fbcfe8" stroke-width="2"/>
+  <rect x="812" y="128" width="340" height="44" rx="14" fill="#fdf2f8"/>
+  <rect x="812" y="158" width="340" height="14" fill="#fdf2f8"/>
+  <text x="832" y="157" font-size="16" font-weight="700" fill="#9d174d">③ Package layer</text>
+  <text x="1134" y="157" font-size="13" text-anchor="end" fill="#be185d" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">doc.md²z</text>
+
+  <g font-size="13">
+    <rect x="852" y="192" width="260" height="36" rx="8" fill="#fce7f3" stroke="#f9a8d4"/>
+    <text x="982" y="215" text-anchor="middle" font-weight="700" fill="#831843">manifest (JSON-LD, RO-Crate-like)</text>
+    <rect x="852" y="234" width="260" height="36" rx="8" fill="#eef2ff" stroke="#c7d2fe"/>
+    <text x="982" y="257" text-anchor="middle" fill="#3730a3">text: doc.md²</text>
+    <rect x="852" y="276" width="260" height="36" rx="8" fill="#ecfeff" stroke="#a5f3fc"/>
+    <text x="982" y="299" text-anchor="middle" fill="#155e75">model: CBOR node tree</text>
+    <rect x="852" y="318" width="260" height="36" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="982" y="341" text-anchor="middle" fill="#0f172a">assets/ sha256-addressed, deduped</text>
+    <rect x="852" y="360" width="260" height="36" rx="8" fill="#fef3c7" stroke="#fcd34d"/>
+    <text x="982" y="383" text-anchor="middle" fill="#78350f">graph + outputs + history</text>
+    <path d="M840 192 V396" stroke="#be185d" stroke-width="3"/>
+    <text x="832" y="300" font-size="12" fill="#be185d" text-anchor="middle" transform="rotate(-90 832 300)">Zstandard</text>
+  </g>
+  <text x="832" y="440" font-size="13" fill="#334155">✔ one file to share, archive, sign</text>
+  <text x="832" y="462" font-size="13" fill="#334155">✔ unzip → plain doc.md² is still there</text>
+  <text x="832" y="486" font-size="13" fill="#334155">✔ streamable, partially readable</text>
+
+  <!-- arrows between columns -->
+  <line x1="392" y1="300" x2="426" y2="300" stroke="#475569" stroke-width="2.2" marker-end="url(#arr)" marker-start="url(#arr)"/>
+  <text x="409" y="288" font-size="11" text-anchor="middle" fill="#475569">parse</text>
+  <text x="409" y="320" font-size="11" text-anchor="middle" fill="#475569">encode</text>
+  <line x1="774" y1="300" x2="808" y2="300" stroke="#475569" stroke-width="2.2" marker-end="url(#arr)" marker-start="url(#arr)"/>
+  <text x="791" y="288" font-size="11" text-anchor="middle" fill="#475569">pack</text>
+  <text x="791" y="320" font-size="11" text-anchor="middle" fill="#475569">unpack</text>
+
+  <!-- ============ views ============ -->
+  <path d="M600 512 V548" stroke="#475569" stroke-width="2.2" marker-end="url(#arr)"/>
+  <text x="612" y="536" font-size="12" fill="#475569">render / export</text>
+  <text x="48" y="580" font-size="16" font-weight="700" fill="#0f172a">④ Views: same document, many audiences</text>
+  <g font-size="13.5">
+    <rect x="48" y="598" width="258" height="78" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="66" y="626" font-weight="700" fill="#0f172a">👤 Humans</text>
+    <text x="66" y="650" fill="#475569">any Markdown viewer, HTML,</text>
+    <text x="66" y="668" fill="#475569">PDF, DOCX, slides</text>
+    <rect x="322" y="598" width="258" height="78" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="340" y="626" font-weight="700" fill="#0f172a">🤖 AI agents</text>
+    <text x="340" y="650" fill="#475569">token-lean LLM view, stable IDs</text>
+    <text x="340" y="668" fill="#475569">for precise edits, provenance</text>
+    <rect x="596" y="598" width="258" height="78" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="614" y="626" font-weight="700" fill="#0f172a">🕸 Knowledge graph</text>
+    <text x="614" y="650" fill="#475569">claims, evidence, citations,</text>
+    <text x="614" y="668" fill="#475569">cross-document links</text>
+    <rect x="870" y="598" width="282" height="78" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="888" y="626" font-weight="700" fill="#0f172a">⚙ Computation</text>
+    <text x="888" y="650" fill="#475569">executable code, cached outputs,</text>
+    <text x="888" y="668" fill="#475569">reproducible results</text>
+  </g>
+</svg>

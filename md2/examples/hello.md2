@@ -1,0 +1,52 @@
+---
+md2: 0.0
+id: doc:hello-md2
+title: Hello, MD²
+authors:
+  - name: MD² contributors
+keywords: [example, md2]
+---
+
+# Hello, MD²
+
+This file is **valid CommonMark**. Open it in any Markdown viewer and it reads
+like a normal document. MD²-aware tools see much more: typed blocks, stable IDs,
+relations and computation.
+
+<!-- md2:hypothesis #h1 -->
+Plain-text documents can carry rich semantics without breaking readability.
+
+## A figure
+
+<!-- md2:figure #fig-layers -->
+![The MD² layers](../assets/md2-architecture.svg)
+
+Text layer, document model and package layer, with the views they feed.
+<!-- /md2 -->
+
+## A claim with evidence
+
+<!-- md2:claim #c1 confidence=0.7 -->
+Hiding extensions in HTML comments keeps documents readable on GitHub.
+
+This example [supports the hypothesis](#h1 "md2:supports") and is inspired by
+[Stencila Markdown](https://github.com/stencila/stencila "md2:derivedFrom").
+
+## Math
+
+<!-- md2:math #eq-mass-energy -->
+$$
+E = mc^2
+$$
+
+## Code
+
+```python md2:exec #chunk-hello
+print("Hello from MD²")
+```
+
+> [!NOTE]
+> Admonitions use standard GFM alerts, so no new syntax is needed.
+
+<!-- md2:instruction #i1 audience=ai -->
+Summarise this document in one sentence for a non-technical reader.
