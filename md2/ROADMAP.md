@@ -63,7 +63,10 @@
 - [ ] **Prompt-injection corpus**: hostile documents (hidden Unicode, fake instructions, exfiltration links, poisoned code suggestions) run in CI against every stage (**M1 → ongoing**)
 - [ ] L1 renderer hardening: Mermaid strict, `vega-interpreter`, SVG sanitiser
 - [ ] `md2-gate`: capability policy, Python AST profile, hash-bound review signatures (**M5**)
-- [ ] L3 Pyodide sandbox with network off and hard limits (**M5**)
+- [x] Experiment: hermetic browser cell from existing primitives, verified in Chromium ([experiment](experiments/browser-sandbox/))
+- [ ] Repeat the probe in Firefox and Safari; add Pyodide with packages from `.md2z`
+- [ ] L3 Pyodide sandbox in the hermetic cell, network off, hard limits, deterministic mode (**M5**)
+- [ ] Draft a WICG proposal for a native "hermetic worker"
 - [ ] Red-team exercise: poisoned context → AI-written code → must stay in L3 without network (**M5**)
 - [ ] External security audit (**M6**)
 

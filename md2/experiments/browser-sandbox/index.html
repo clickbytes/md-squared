@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!--
+  MD² hermetic sandbox probe: the host side.
+  Open this file in a browser (or run headless, see README.md). It embeds
+  sandbox.html with sandbox="allow-scripts" (no allow-same-origin), collects the
+  probe results via postMessage and prints a table.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<title>MD² hermetic sandbox probe</title>
+<style>
+  body { font: 14px/1.5 system-ui, sans-serif; margin: 2rem; color: #0f172a; }
+  td, th { padding: 4px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  .bad { color: #b91c1c; font-weight: 700; }
+  iframe { width: 1px; height: 1px; border: 0; }
+</style>
+</head>
+<body>
+<h1>MD² hermetic sandbox probe</h1>
+<p id="ua"></p>
+<table><thead><tr><th>Probe</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table>
+<iframe sandbox="allow-scripts" src="sandbox.html"></iframe>
+<script>
+  document.getElementById('ua').textContent = navigator.userAgent;
+  const tbody = document.getElementById('rows');
+  const add = (k, v) => {
+    const tr = document.createElement('tr');
+    const bad = /ALLOWED|EXPOSED|NOT ENFORCED|HAS DOCUMENT|ERROR/.test(v) && !/^control/.test(k);
+    tr.innerHTML = '<td></td><td' + (bad ? ' class="bad"' : '') + '></td>';
+    tr.children[0].textContent = k; tr.children[1].textContent = v;
+    tbody.appendChild(tr);
+  };
+  // Control: the host (not sandboxed) can reach the network, so "blocked" below means CSP/sandbox, not offline.
+  fetch('https://example.com/', { mode: 'no-cors' })
+    .then(() => add('control: host fetch()', 'OK, network reachable'))
+    .catch((e) => add('control: host fetch()', 'failed (' + e.name + '), results below are inconclusive'));
+  addEventListener('message', (e) => {
+    if (e.data && e.data.kind === 'results') e.data.rows.forEach(([k, v]) => add(k, v));
+  });
+</script>
+</body>
+</html>

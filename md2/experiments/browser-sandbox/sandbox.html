@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!--
+  MD² hermetic sandbox probe: the sandboxed side.
+  Loaded by index.html in <iframe sandbox="allow-scripts"> → opaque origin.
+  The CSP below is the "hermetic" policy: no network of any kind, no plugins,
+  WebAssembly allowed (needed for Pyodide), workers only from blob: URLs.
+  The bootstrap script here is trusted host code. Untrusted document code would
+  only ever run inside the Worker.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; worker-src blob:; connect-src 'none'; img-src 'none'; form-action 'none'">
+<title>sandbox</title>
+</head>
+<body>
+<script type="text/plain" id="untrusted-code">
+// ---- runs inside a Worker created from a blob: URL (inherits the CSP) ----
+const results = [];
+const r = (k, v) => results.push([k, v]);
+const URL_ = 'https://example.com/';
+
+async function probe() {
+  try { await fetch(URL_, { mode: 'no-cors' }); r('worker fetch()', 'ALLOWED'); }
+  catch (e) { r('worker fetch()', 'blocked (' + e.name + ')'); }
+
+  try {
+    await new Promise((res, rej) => {
+      const ws = new WebSocket('wss://example.com/');
+      ws.onopen = () => res(); ws.onerror = () => rej(new Error('error event'));
+      setTimeout(() => rej(new Error('timeout')), 1500);
+    });
+    r('worker WebSocket', 'ALLOWED');
+  } catch (e) { r('worker WebSocket', 'blocked (' + (e.name === 'Error' ? e.message : e.name) + ')'); }
+
+  try { importScripts(URL_ + 'x.js'); r('worker importScripts()', 'ALLOWED'); }
+  catch (e) { r('worker importScripts()', 'blocked (' + e.name + ')'); }
+
+  try {
+    await new Promise((res, rej) => {
+      const es = new EventSource(URL_);
+      es.onopen = () => res(); es.onerror = () => { es.close(); rej(new Error('error event')); };
+      setTimeout(() => rej(new Error('timeout')), 1500);
+    });
+    r('worker EventSource', 'ALLOWED');
+  } catch (e) { r('worker EventSource', 'blocked (' + (e.name === 'Error' ? e.message : e.name) + ')'); }
+
+  r('worker RTCPeerConnection', typeof RTCPeerConnection === 'undefined' ? 'not exposed' : 'EXPOSED');
+  r('worker navigator.sendBeacon', (typeof navigator.sendBeacon === 'function') ? 'EXPOSED' : 'not exposed');
+  r('worker DOM / navigation', typeof document === 'undefined' ? 'no document, cannot navigate' : 'HAS DOCUMENT');
+
+  try {
+    await new Promise((res, rej) => {
+      const q = indexedDB.open('x'); q.onsuccess = () => res(); q.onerror = () => rej(q.error);
+    });
+    r('worker indexedDB', 'ALLOWED');
+  } catch (e) { r('worker indexedDB', 'blocked (' + (e && e.name) + ')'); }
+
+  try { eval('1+1'); r('worker eval()', 'ALLOWED'); }
+  catch (e) { r('worker eval()', 'blocked (' + e.name + ')'); }
+
+  try {
+    const bytes = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0]);
+    await WebAssembly.instantiate(bytes);
+    r('worker WebAssembly', 'available (wasm-unsafe-eval)');
+  } catch (e) { r('worker WebAssembly', 'blocked (' + e.name + ')'); }
+
+  try {
+    const mem = new WebAssembly.Memory({ initial: 1, maximum: 16 });
+    mem.grow(100); r('wasm memory cap', 'NOT ENFORCED');
+  } catch (e) { r('wasm memory cap', 'enforced (' + e.name + ')'); }
+
+  postMessage(results);
+}
+probe();
+</script>
+
+<script>
+  const results = [];
+  const r = (k, v) => results.push([k, v]);
+
+  r('iframe origin', String(self.origin));
+  try { localStorage.setItem('x', '1'); r('iframe localStorage', 'ALLOWED'); }
+  catch (e) { r('iframe localStorage', 'blocked (' + e.name + ')'); }
+  try { document.cookie = 'a=1'; r('iframe cookies', document.cookie ? 'ALLOWED' : 'blocked (empty)'); }
+  catch (e) { r('iframe cookies', 'blocked (' + e.name + ')'); }
+  try { top.location.href = 'https://example.com/'; r('iframe top navigation', 'ALLOWED'); }
+  catch (e) { r('iframe top navigation', 'blocked (' + e.name + ')'); }
+
+  const src = document.getElementById('untrusted-code').textContent;
+  const worker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+  worker.onmessage = (e) => { parent.postMessage({ kind: 'results', rows: results.concat(e.data) }, '*'); };
+  worker.onerror = (e) => { parent.postMessage({ kind: 'results', rows: results.concat([['worker', 'ERROR ' + e.message]]) }, '*'); };
+
+  // Runaway code: an infinite loop must be killable without hurting the host.
+  const spin = new Worker(URL.createObjectURL(new Blob(['postMessage(1); while(true){}'], { type: 'text/javascript' })));
+  const t0 = performance.now();
+  spin.onmessage = () => parent.postMessage({ kind: 'results', rows: [['infinite loop', 'worker started spinning']] }, '*');
+  setTimeout(() => {
+    spin.terminate();
+    parent.postMessage({ kind: 'results', rows: [['infinite loop', 'terminated after ' + Math.round(performance.now() - t0) + ' ms, host responsive']] }, '*');
+  }, 300);
+</script>
+</body>
+</html>
